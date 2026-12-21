@@ -4,4 +4,7 @@ cortar silêncio e entregar buffers limpos (além de um feedback
 sonoro curto).
 """
 
-import soundevice
+import sounddevice
+import numpy as np
+import webrtcvad
+
