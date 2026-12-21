@@ -1,0 +1,30 @@
+# Ambientes virtuais e caches Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Segredos e configs locais
+.env
+*.local.*
+config/settings.local.yaml
+
+# Modelos, pesos e bases pesadas (não inflar histórico Git)
+models/
+*.onnx
+*.bin
+*.pt
+*.pth
+*.gguf
+
+# Áudio de teste e logs locais
+recordings/
+*.wav
+*.pcm
+*.mp3
+*.log

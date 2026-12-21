@@ -1,0 +1,44 @@
+agent:
+  name: weaver
+  language: pt
+  log_level: INFO
+
+audio:
+  sample_rate: 16000
+  channels: 1
+  frame_samples: 1200
+  listen_seconds: 5
+  cooldown_seconds: 1
+  input_device: null
+
+wakeword:
+  model_path: models/weaver.onnx
+  threshold: 0.55
+  fallback_to_builtin: true
+
+stt:
+  engine: faster-whisper
+  model_size: small
+  device: cpu
+  computer_type: int8
+
+browser:
+  command: brave-browser
+  new_window: true
+  allowed_domains:
+    0: youtube.com
+    1: www.youtube.com
+
+actions:
+  allowed_apps:
+    vscode: code
+    brave: brave-browser
+    terminal: gnome-terminal
+  media_player_prefer: brave
+
+llm_fallback:
+  enabled: false 
+  provider: ollama
+  base_url: http://127.0.0.1:11434
+  model: qwen2.5:3b
+  timeout_seconds: 8
