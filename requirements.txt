@@ -10,7 +10,3 @@ faster-whisper>=1.0.0
 # Configuração e tipagem
 PyYAML>=6.0.1
 pydantic>=2.7.0
-
-# Opcional: fallback HTTP local (ex.: Ollama) e testes
-httpx>=0.27.0
-pytest>=8.0.0
