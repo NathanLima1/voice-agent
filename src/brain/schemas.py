@@ -10,36 +10,6 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-class StrictModel(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    
-class AgentSettings(StrictModel):
-    name: str = "weaver"
-    language: str = "pt"
-    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
-    
-class AudioSettings(StrictModel):
-    sample_rate: int = Field(default=16000, gt=0)
-    channels: int = Field(default=1, ge=1, le=2)
-    frame_samples: int = Field(default=1280, gt=0)
-    listen_seconds: float = Field(default=5.0, gt=0)
-    cooldown_seconds: float = Field(default=1.0, ge=0)
-    input_device: int | str | None = None
-    
-class WakeWordSettings(StrictModel):
-    model_path: Path = Path("models/weaver.onnx")
-    threshold: float = Field(default=0.55, ge=0.0, le=1.0)
-    fallback_to_builtin: bool = True
-    
-    
-from __future__ import annotations
-
-from pathlib import Path
-from typing import Literal
-
-import yaml
-from pydantic import BaseModel, ConfigDict, Field, field_validator
-
 
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
